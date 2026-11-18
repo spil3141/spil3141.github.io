@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coleman Seung Pil — Resume</title>
+<meta name="description" content="Resume of Coleman Seung Pil — Game and Simulation Engineer (Unity, C#, C++). English and Korean, with PDF download.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<!--
+  THIS PAGE IS THE SOURCE OF TRUTH FOR THE RESUME.
+  - The English resume is the block  <article id="resume-en">.
+  - The Korean resume is the block   <article id="resume-ko">.
+  - Keep the two blocks in step: when a fact changes in one, change it in the other.
+  - After editing, run  tools/make-pdfs.ps1  to rebuild the two PDF files in this folder.
+  - Open this page with  ?lang=ko  to show the Korean resume first.
+-->
+<style>
+  :root { --ac:#4ade9c; --mono:'IBM Plex Mono','IBM Plex Sans KR',monospace; --ink:#1c1c1c; --blue:#2b4a6f; }
+  @page { size:A4; margin:12mm 14mm; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:#0e1216; font-family:'IBM Plex Sans KR','Segoe UI','Malgun Gothic',Arial,sans-serif; }
+
+  /* ----- Top bar (screen only) ----- */
+  .bar { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:14px 48px; border-bottom:1px solid #1d242b; background:rgba(14,18,22,0.92); backdrop-filter:blur(8px); font-family:var(--mono); font-size:12px; }
+  .bar a { text-decoration:none; }
+  .brand { font-size:13px; color:var(--ac); }
+  .brand .dim { color:#5b6672; }
+  .brand .text { color:#c8d2d9; }
+  .tools { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+  .label { color:#5b6672; }
+  .toggle { display:flex; border:1px solid #2a333c; border-radius:4px; overflow:hidden; }
+  .toggle button { font:inherit; padding:8px 14px; background:transparent; color:#8b98a3; border:0; cursor:pointer; }
+  .toggle button[aria-pressed="true"] { background:#1d242b; color:#eef3f6; }
+  .dl { padding:8px 14px; border-radius:4px; border:1px solid #2a333c; color:#8b98a3; }
+  .dl.primary { background:var(--ac); border-color:var(--ac); color:#0e1216; font-weight:600; }
+  .back { color:#8b98a3; }
+
+  /* ----- The sheet of paper ----- */
+  .sheet { width:210mm; max-width:calc(100% - 24px); margin:28px auto 56px; padding:14mm 15mm; background:#fff; color:var(--ink); font-size:9.8pt; line-height:1.38; border-radius:3px; box-shadow:0 8px 40px rgba(0,0,0,0.45); }
+  .sheet[hidden] { display:none; }
+  .sheet:lang(ko) { word-break:keep-all; }  /* Korean: do not break a line in the middle of a word */
+  .sheet a { color:var(--blue); text-decoration:none; }
+  .sheet h1 { font-size:21pt; margin:0; letter-spacing:0.2px; }
+  .sheet h1 small { font-size:12pt; font-weight:400; color:#555; }
+  .head { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+  .photo { flex:none; width:24mm; height:auto; border:1px solid #c8c8c8; }
+  .nophoto .photo { display:none; }  /* open the page with ?nophoto to hide the photo */
+  .headline { font-size:11pt; color:var(--blue); font-weight:600; margin:2px 0 4px; }
+  .contact { font-size:9.3pt; color:#444; }
+  .sheet h2 { font-size:10.4pt; text-transform:uppercase; letter-spacing:1px; color:var(--blue); border-bottom:1px solid #b9c6d6; padding-bottom:2px; margin:12px 0 6px; break-after:avoid; }
+  .sheet p { margin:0 0 4px; }
+  .job { margin-bottom:8px; break-inside:avoid; }
+  .job.long { break-inside:auto; }  /* a long job may continue on the next page */
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:12px; break-after:avoid; }
+  .role { font-weight:700; }
+  .org { color:#333; }
+  .date { color:#555; white-space:nowrap; font-size:9.3pt; }
+  .sub { font-weight:600; margin:6px 0 2px; color:#333; break-after:avoid; }
+  .sheet ul { margin:2px 0 0 0; padding-left:16px; }
+  .sheet li { margin-bottom:1.5px; }
+  .sheet table { border-collapse:collapse; width:100%; }
+  .proj td { vertical-align:top; padding:2px 8px 2px 0; }
+  .proj tr { break-inside:avoid; }
+  .proj td:first-child { white-space:nowrap; color:#555; font-size:9.2pt; width:1%; }
+  .tag { color:var(--blue); font-weight:600; }
+  .who { color:#555; }
+  .skills td { vertical-align:top; padding:1px 10px 1px 0; }
+  .skills td:first-child { font-weight:600; white-space:nowrap; width:1%; }
+
+  @media (max-width: 760px) {
+    .bar { padding:12px 16px; }
+    .sheet { padding:9mm 6mm; font-size:9.4pt; }
+    .row { flex-wrap:wrap; gap:0 12px; }
+  }
+
+  /* ----- Printing and PDF: only the sheet, no dark background ----- */
+  @media print {
+    body { background:#fff; }
+    .bar { display:none; }
+    .sheet { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; border-radius:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a class="brand" href="../index.html">spil3141<span class="dim">@</span><span class="text">portfolio</span><span class="dim">:~/resume$</span></a>
+  <div class="tools">
+    <span class="label">view · 보기</span>
+    <div class="toggle" role="group" aria-label="Resume language">
+      <button type="button" id="btn-en" aria-pressed="true">English</button>
+      <button type="button" id="btn-ko" aria-pressed="false">한국어</button>
+    </div>
+    <span class="label">download · 다운로드</span>
+    <a class="dl primary" id="dl-en" href="Coleman_Seung_Pil_Resume_EN.pdf" download>↓ PDF · English</a>
+    <a class="dl" id="dl-ko" href="Coleman_Seung_Pil_Resume_KO.pdf" download>↓ PDF · 한국어</a>
+    <a class="back" href="../index.html">← portfolio</a>
+  </div>
+</div>
+
+<!-- =====================================================================
+     ENGLISH RESUME
+     ===================================================================== -->
+<article class="sheet" id="resume-en" lang="en">
+
+  <div class="head">
+    <div>
+      <h1>Coleman Seung Pil</h1>
+      <div class="headline">Game &amp; Simulation Engineer — Unity, C#, C++ · Real-time 3D · Tools · AI integration</div>
+      <div class="contact">
+        Daejeon, South Korea · <a href="mailto:spil3141@naver.com">spil3141@naver.com</a> · +82 10-6826-3161<br>
+        Portfolio: <a href="https://spil3141.github.io">spil3141.github.io</a> ·
+        GitHub: <a href="https://github.com/spil3141">github.com/spil3141</a> ·
+        Games: <a href="https://spil3141.itch.io">spil3141.itch.io</a>
+      </div>
+    </div>
+    <img class="photo" src="profile_photo.jpg" alt="Photo of Coleman Seung Pil">
+  </div>
+
+  <h2>Summary</h2>
+  <p>Software engineer with more than five years of professional experience building real-time 3D software in Unity (C#): games, simulations, XR training content and interactive exhibits. Delivered 15+ professional projects for clients such as LG Electronics, city governments and universities, several as the only developer from requirements to delivery. Integrates AI features into Unity applications (speech-to-text, voice activity detection, user detection, on-device model inference). Builds a C++/OpenGL game engine as a long-running personal project. Holds a master's degree with two conference papers on deep learning. Fluent in English, with intermediate Korean.</p>
+
+  <h2>Experience</h2>
+
+  <div class="job long">
+    <div class="row"><div><span class="role">Unity Developer (Games &amp; Simulation), Assistant Manager</span> <span class="org">— K3I Co., Ltd., XR Service Development Team</span></div><div class="date">Jun 2023 – Present</div></div>
+    <ul>
+      <li>Develop XR, simulation and interactive-exhibit software in Unity and C# for public and corporate clients; 14 projects delivered or in progress.</li>
+      <li>Work as the only developer on several projects: requirements, implementation, testing and delivery.</li>
+      <li>Built reusable in-house tooling and brought AI features into Unity clients.</li>
+    </ul>
+    <div class="sub">Projects</div>
+    <table class="proj">
+      <tr><td>2026.06–</td><td><span class="tag">Leadership training content</span> <span class="who">— Multicampus.</span> Leadership training content in Unity and C#.</td></tr>
+      <tr><td>2026.04–06</td><td><span class="tag">Pohang Environmental School exhibit</span> <span class="who">— Pohang City.</span> Media-wall and park-zone exhibit content in Unity; gameplay rework and defect fixing.</td></tr>
+      <tr><td>2026.03–04</td><td><span class="tag">Kinderkino “Wonder Play” series</span> <span class="who">— Kinderkino.</span> Built three game titles end to end: Launcher, Dog Run, Dino Run.</td></tr>
+      <tr><td>2026.01–03</td><td><span class="tag">Bio-chemical manufacturing XR training</span> <span class="who">— Kkumdream Gongjakso.</span> Practical-training app for the bio-chemical manufacturing engineer certificate, shipped on PC, VR headsets, Android and iOS.</td></tr>
+      <tr><td>2025.12–26.01</td><td><span class="tag">“Yori-Jori” quiz experience</span> <span class="who">— Gyeongbuk Office of Education, School Meals Research Institute.</span> Interactive quiz installation about school meals.</td></tr>
+      <tr><td>2025.08–12</td><td><span class="tag">XR language learning for Galaxy XR</span> <span class="who">— Samsung and Multicampus, joint project with K3I.</span> XR language-learning experience built for the Samsung Galaxy XR headset before the device launched.</td></tr>
+      <tr><td>2025.04–05</td><td><span class="tag">AI mascot chatbot</span> <span class="who">— K3I (in-house) · two-person team, 50%.</span> Designed the architecture; integrated speech-to-text and real-time user detection into the Unity client.</td></tr>
+      <tr><td>2025.02–04</td><td><span class="tag">Science-museum exhibit modernization</span> <span class="who">— Gyeongnam Office of Education, Science Education Institute · sole developer, 100%.</span> Interactive exhibit content: planned, implemented, tested and delivered alone.</td></tr>
+      <tr><td>2024.10–25.01</td><td><span class="tag">Secondary-battery VR training</span> <span class="who">— Chungbuk National University, Industry-Academic Cooperation Foundation · sole developer, 100%.</span> VR education and promotion title; feature implementation and testing.</td></tr>
+      <tr><td>2024.08–10</td><td><span class="tag">Dialogue System tool for the Unity Editor</span> <span class="who">— K3I (in-house) · sole developer, 100%.</span> Automates dialogue setup for XR and VR projects; a reusable company asset.</td></tr>
+      <tr><td>2024.05–08</td><td><span class="tag">Daegu New K2 promotion hall</span> <span class="who">— Daegu Jung-gu Office · two-person team, 50%.</span> Exhibit system software and integration.</td></tr>
+      <tr><td>2023.12–24.03</td><td><span class="tag">Laser-course training content</span> <span class="who">— KOREATECH (Korea University of Technology and Education).</span> Training content in Unity and C#.</td></tr>
+      <tr><td>2023.09–12</td><td><span class="tag">Meta Quest Pro digital twin</span> <span class="who">— LG Electronics.</span> XR digital-twin content on Meta Quest Pro.</td></tr>
+      <tr><td>2023.07–12</td><td><span class="tag">3D spatial-information system rebuild</span> <span class="who">— Suwon City.</span> Rebuild of the city's 3D spatial-information application.</td></tr>
+    </table>
+  </div>
+
+  <div class="job">
+    <div class="row"><div><span class="role">Game Developer (Simulation &amp; Tools)</span> <span class="org">— INVANT, IT Development Team</span></div><div class="date">Jun 2021 – May 2023</div></div>
+    <ul>
+      <li>Worked on a golf putting simulator (Exputt2) in Unity and C#: ported it to Android and iOS, built development tools, and scripted UI features. The mobile app was published on Google Play.</li>
+      <li>Developed physics-based putting gameplay and tuned its simulation parameters.</li>
+    </ul>
+  </div>
+
+  <h2>Personal Projects</h2>
+  <div class="job">
+    <div class="row"><div><span class="role">Onyx Engine</span> <span class="org">— custom game engine in C++</span></div><div class="date">2020 – Present</div></div>
+    <ul>
+      <li>Wrote the engine from scratch: OpenGL rendering, an entity-component system for scenes, a dockable editor built with ImGui, a C# scripting layer on Mono, and 3D model import.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">AI in Unity</span> <span class="org">— experiments and demos</span></div><div class="date">2024 – Present</div></div>
+    <ul>
+      <li>Voice-and-vision chatbot pipeline using webcam and microphone input; Whisper speech-to-text fed by a custom voice-activity detector.</li>
+      <li>Ported trained TensorFlow models to run inside Unity with Unity Sentis (ONNX); face and voice enrollment for user identification.</li>
+      <li>Face Pixelizer (Python, C/C++, TensorFlow, OpenGL).</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">Unity apps and tools</span> <span class="org">— Unity, C#</span></div></div>
+    <ul>
+      <li>Korean vocabulary flashcard app built with UI Toolkit; touch-monitor drag interaction app; 3D electronic-scale display; multi-display installation apps.</li>
+      <li>Small demos: click-to-move navigation, a tool-catching mini game.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">Games and graphics</span> <span class="org">— C/C++, OpenGL, Unity</span></div><div class="date">2020 – Present</div></div>
+    <ul>
+      <li>Online multiplayer Tic-Tac-Toe and a Flappy Bird clone on my own C++/OpenGL framework (networking, ImGui); 2D solar-system gravity simulation (SFML); OpenGL cubemap implementation.</li>
+      <li>Game-jam titles in Unity: “After Life” and “Rewind Runner” (itch.io). Card game “Luck Duel 2.0” (Unity). Console Snake and Tower of Hanoi in C.</li>
+    </ul>
+  </div>
+
+  <h2>Education</h2>
+  <div class="job">
+    <div class="row"><div><span class="role">M.S., Computer Convergence and Electronic Engineering</span> <span class="org">— Sun Moon University Graduate School, South Korea</span></div><div class="date">Aug 2019 – Aug 2021</div></div>
+    <ul>
+      <li>GPA 4.3 / 4.5. Research laboratory member; research on Android malware detection with deep learning.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">B.S., Computer Engineering</span> <span class="org">— Sun Moon University, South Korea</span></div><div class="date">Mar 2015 – Feb 2019</div></div>
+  </div>
+
+  <h2>Publications</h2>
+  <ul>
+    <li>“Android Malware Detection System Using Deep Learning and Code Item” — ICGHIT 2020, Hanoi, Vietnam.</li>
+    <li>“Malware Detection by Merging 1D CNN and Bi-directional LSTM Utilizing Sequential Data” — ICISA 2020, Singapore.</li>
+  </ul>
+
+  <h2>Skills</h2>
+  <table class="skills">
+    <tr><td>Languages</td><td>C#, C++, C, Python</td></tr>
+    <tr><td>Unity</td><td>Unity Engine (5+ years), Editor tooling, UI Toolkit, Cinemachine, AI Navigation, XR / VR (Meta Quest, PC VR), Android and iOS builds, interactive exhibits, multi-display and touch installations</td></tr>
+    <tr><td>Graphics</td><td>OpenGL, ImGui, SFML</td></tr>
+    <tr><td>AI / ML</td><td>Unity Sentis, ONNX, TensorFlow, Whisper speech-to-text, voice activity detection, text-to-speech, face and user detection</td></tr>
+    <tr><td>Tools</td><td>Git / GitHub, SVN, Visual Studio, Linux</td></tr>
+    <tr><td>Courses</td><td>Coursera: Convolutional Neural Networks in TensorFlow; TensorFlow for AI (certificates, 2021)</td></tr>
+    <tr><td>Spoken languages</td><td>English (fluent), Korean (intermediate — TOPIK Level 4)</td></tr>
+  </table>
+
+</article>
+
+<!-- =====================================================================
+     KOREAN RESUME · 한국어 이력서
+     ===================================================================== -->
+<article class="sheet" id="resume-ko" lang="ko" hidden>
+
+  <div class="head">
+    <div>
+      <h1>콜먼 성필 <small>Coleman Seung Pil</small></h1>
+      <div class="headline">게임·시뮬레이션 엔지니어 — Unity, C#, C++ · 실시간 3D · 툴 · AI 통합</div>
+      <div class="contact">
+        대전광역시 · <a href="mailto:spil3141@naver.com">spil3141@naver.com</a> · 010-6826-3161<br>
+        포트폴리오: <a href="https://spil3141.github.io">spil3141.github.io</a> ·
+        GitHub: <a href="https://github.com/spil3141">github.com/spil3141</a> ·
+        게임: <a href="https://spil3141.itch.io">spil3141.itch.io</a>
+      </div>
+    </div>
+    <img class="photo" src="profile_photo.jpg" alt="콜먼 성필 사진">
+  </div>
+
+  <h2>요약</h2>
+  <p>Unity(C#) 기반 실시간 3D 소프트웨어를 5년 이상 개발해 온 소프트웨어 엔지니어입니다. 게임, 시뮬레이션, XR 교육 콘텐츠, 인터랙티브 전시물을 개발했습니다. LG전자, 지방자치단체, 대학 등의 고객을 대상으로 15건 이상의 프로젝트를 수행했으며, 그중 여러 건은 요구사항 정리부터 납품까지 단독으로 수행했습니다. 음성 인식(STT), 음성 구간 검출(VAD), 사용자 감지, 온디바이스 모델 추론 등 AI 기능을 Unity 애플리케이션에 통합합니다. 개인 프로젝트로 C++/OpenGL 게임 엔진을 장기간 개발하고 있습니다. 석사 학위를 보유하고 있으며 딥러닝 분야 학술대회 논문 2편을 발표했습니다. 영어는 유창하며 한국어는 중급(TOPIK 4급)입니다.</p>
+
+  <h2>경력</h2>
+
+  <div class="job long">
+    <div class="row"><div><span class="role">Unity 개발자 (게임·시뮬레이션), 대리</span> <span class="org">— (주)케이쓰리아이 (K3I), XR서비스개발팀</span></div><div class="date">2023.06 ~ 현재</div></div>
+    <ul>
+      <li>공공기관 및 기업 고객을 대상으로 XR, 시뮬레이션, 인터랙티브 전시 소프트웨어를 Unity와 C#으로 개발. 14건의 프로젝트를 납품했거나 진행 중.</li>
+      <li>여러 프로젝트에서 단독 개발자로 요구사항 정리, 구현, 테스트, 납품까지 수행.</li>
+      <li>재사용 가능한 사내 툴을 개발하고 AI 기능을 Unity 클라이언트에 도입.</li>
+    </ul>
+    <div class="sub">프로젝트</div>
+    <table class="proj">
+      <tr><td>2026.06–</td><td><span class="tag">멀티캠퍼스 리더십 교육 콘텐츠</span> <span class="who">— 멀티캠퍼스.</span> Unity와 C#으로 리더십 교육 콘텐츠 개발.</td></tr>
+      <tr><td>2026.04–06</td><td><span class="tag">포항환경학교 전시 콘텐츠</span> <span class="who">— 포항시.</span> 미디어월·공원존 등 전시 콘텐츠를 Unity로 개발. 게임플레이 리워크 및 버그 수정.</td></tr>
+      <tr><td>2026.03–04</td><td><span class="tag">킨더키노 Wonder Play 시리즈 3종</span> <span class="who">— 킨더키노.</span> Launcher, Dog Run, Dino Run 3종을 처음부터 끝까지 개발.</td></tr>
+      <tr><td>2026.01–03</td><td><span class="tag">바이오화학 제조기사 자격증 실습 XR 콘텐츠</span> <span class="who">— 꿈드림공작소.</span> 자격증 실습 교육용 XR 앱을 PC, HMD(VR), Android, iOS 멀티플랫폼으로 출시.</td></tr>
+      <tr><td>2025.12–26.01</td><td><span class="tag">「요리조리」 퀴즈체험 인터랙티브 콘텐츠</span> <span class="who">— 경상북도교육청 학교급식연구소.</span> 학교급식 퀴즈체험 인터랙티브 콘텐츠 개발.</td></tr>
+      <tr><td>2025.08–12</td><td><span class="tag">Galaxy XR용 XR 어학 학습 콘텐츠</span> <span class="who">— 삼성·멀티캠퍼스, 케이쓰리아이 공동 프로젝트.</span> 삼성 Galaxy XR 헤드셋 출시 전에 해당 기기용 XR 어학 학습 체험 프로그램을 개발.</td></tr>
+      <tr><td>2025.04–05</td><td><span class="tag">사내 마스코트형 AI 챗봇 (K3i Chatbot)</span> <span class="who">— 케이쓰리아이 (사내) · 2인 협업, 기여도 50%.</span> 프로젝트 아키텍처를 설계하고 음성 인식(STT)과 실시간 사용자 감지 기능을 Unity 클라이언트에 통합.</td></tr>
+      <tr><td>2025.02–04</td><td><span class="tag">과학관 전시물 현대화 사업</span> <span class="who">— 경상남도교육청 과학교육원 · 단독 수행, 기여도 100%.</span> 전시물용 인터랙티브 콘텐츠를 기획, 구현, 테스트, 납품까지 단독 수행.</td></tr>
+      <tr><td>2024.10–25.01</td><td><span class="tag">이차전지 VR 교육·홍보 콘텐츠</span> <span class="who">— 충북대학교 산학협력단 · 단독 수행, 기여도 100%.</span> VR 교육·홍보 콘텐츠 개발, 기능 구현 및 테스트.</td></tr>
+      <tr><td>2024.08–10</td><td><span class="tag">Unity 에디터 대화 시스템 툴 (K3i Tools)</span> <span class="who">— 케이쓰리아이 (사내) · 단독 수행, 기여도 100%.</span> XR/VR 프로젝트의 대화 구성 작업을 자동화하는 에디터 툴. 재사용 가능한 사내 자산.</td></tr>
+      <tr><td>2024.05–08</td><td><span class="tag">아양뷰 New K2 홍보관 조성사업</span> <span class="who">— 대구광역시 중구청 · 2인 협업, 기여도 50%.</span> 홍보관 전시 시스템 소프트웨어 구현 및 연동.</td></tr>
+      <tr><td>2023.12–24.03</td><td><span class="tag">레이저과정 교육 콘텐츠</span> <span class="who">— 한국기술교육대학교 (KOREATECH).</span> Unity와 C#으로 교육 콘텐츠 개발.</td></tr>
+      <tr><td>2023.09–12</td><td><span class="tag">메타 퀘스트 프로 디지털 트윈</span> <span class="who">— LG전자.</span> 메타 퀘스트 프로 기반 XR 디지털 트윈 콘텐츠 개발.</td></tr>
+      <tr><td>2023.07–12</td><td><span class="tag">3차원 공간정보활용시스템 재구축</span> <span class="who">— 경기도 수원시.</span> 3차원 공간정보 활용 애플리케이션 재구축.</td></tr>
+    </table>
+  </div>
+
+  <div class="job">
+    <div class="row"><div><span class="role">게임 개발자 (시뮬레이션·툴)</span> <span class="org">— 인반트 (INVANT), IT개발팀</span></div><div class="date">2021.06 ~ 2023.05</div></div>
+    <ul>
+      <li>골프 퍼팅 시뮬레이터(Exputt2)를 Unity와 C#으로 개발: Android·iOS 포팅, 개발 툴 제작, UI 기능 스크립팅. 모바일 앱은 Google Play에 정식 출시.</li>
+      <li>물리 기반 퍼팅 게임플레이를 개발하고 시뮬레이션 파라미터를 조정.</li>
+    </ul>
+  </div>
+
+  <h2>개인 프로젝트</h2>
+  <div class="job">
+    <div class="row"><div><span class="role">Onyx Engine</span> <span class="org">— C++ 커스텀 게임 엔진</span></div><div class="date">2020 ~ 현재</div></div>
+    <ul>
+      <li>엔진을 처음부터 직접 구현: OpenGL 렌더링, 엔티티 컴포넌트 시스템(ECS) 기반 씬, ImGui 도킹 에디터, Mono 기반 C# 스크립팅 레이어, 3D 모델 임포트.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">AI in Unity</span> <span class="org">— 실험 및 데모</span></div><div class="date">2024 ~ 현재</div></div>
+    <ul>
+      <li>웹캠·마이크 입력을 사용하는 음성+영상 챗봇 파이프라인. 커스텀 음성 구간 검출(VAD)을 Whisper 음성 인식(STT)에 연결.</li>
+      <li>학습된 TensorFlow 모델을 Unity Sentis(ONNX)로 Unity 런타임에 이식. 사용자 식별을 위한 얼굴·음성 프로필 등록.</li>
+      <li>Face Pixelizer (Python, C/C++, TensorFlow, OpenGL).</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">Unity 앱 및 툴</span> <span class="org">— Unity, C#</span></div></div>
+    <ul>
+      <li>UI Toolkit 기반 한국어 단어 플래시카드 앱, 터치 모니터 드래그 인터랙션 앱, 3D 전자저울 디스플레이, 멀티 디스플레이 설치형 앱.</li>
+      <li>소형 데모: 클릭 이동 내비게이션, 도구 받기 미니 게임.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">게임 및 그래픽스</span> <span class="org">— C/C++, OpenGL, Unity</span></div><div class="date">2020 ~ 현재</div></div>
+    <ul>
+      <li>직접 만든 C++/OpenGL 프레임워크(네트워킹, ImGui) 위에서 온라인 멀티플레이 Tic-Tac-Toe와 Flappy Bird 클론 개발. 2D 태양계 중력 시뮬레이션(SFML). OpenGL 큐브맵 구현.</li>
+      <li>Unity 게임잼 출품작: “After Life”, “Rewind Runner” (itch.io). 카드 게임 “Luck Duel 2.0” (Unity). C 콘솔 게임 Snake, 하노이의 탑.</li>
+    </ul>
+  </div>
+
+  <h2>학력</h2>
+  <div class="job">
+    <div class="row"><div><span class="role">석사, 컴퓨터융합전자공학과</span> <span class="org">— 선문대학교 대학원</span></div><div class="date">2019.08 ~ 2021.08</div></div>
+    <ul>
+      <li>학점 4.3 / 4.5. 연구실 소속으로 딥러닝 기반 안드로이드 악성코드 탐지 연구 수행.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="row"><div><span class="role">학사, 컴퓨터공학</span> <span class="org">— 선문대학교</span></div><div class="date">2015.03 ~ 2019.02</div></div>
+  </div>
+
+  <h2>논문</h2>
+  <ul>
+    <li>“Android Malware Detection System Using Deep Learning and Code Item” — ICGHIT 2020, 베트남 하노이.</li>
+    <li>“Malware Detection by Merging 1D CNN and Bi-directional LSTM Utilizing Sequential Data” — ICISA 2020, 싱가포르.</li>
+  </ul>
+
+  <h2>기술</h2>
+  <table class="skills">
+    <tr><td>프로그래밍 언어</td><td>C#, C++, C, Python</td></tr>
+    <tr><td>Unity</td><td>Unity Engine (5년 이상), 에디터 툴 개발, UI Toolkit, Cinemachine, AI Navigation, XR / VR (Meta Quest, PC VR), Android·iOS 빌드, 인터랙티브 전시, 멀티 디스플레이·터치 설치</td></tr>
+    <tr><td>그래픽스</td><td>OpenGL, ImGui, SFML</td></tr>
+    <tr><td>AI / ML</td><td>Unity Sentis, ONNX, TensorFlow, Whisper 음성 인식(STT), 음성 구간 검출(VAD), 음성 합성(TTS), 얼굴·사용자 감지</td></tr>
+    <tr><td>도구</td><td>Git / GitHub, SVN, Visual Studio, Linux</td></tr>
+    <tr><td>수료 과정</td><td>Coursera: Convolutional Neural Networks in TensorFlow, TensorFlow for AI (수료증, 2021)</td></tr>
+    <tr><td>언어</td><td>영어 (유창), 한국어 (중급 — TOPIK 4급)</td></tr>
+  </table>
+
+</article>
+
+<script>
+  // Shows one language at a time. "?lang=ko" in the address opens the Korean resume.
+  (function () {
+    var sheets = { en: document.getElementById('resume-en'), ko: document.getElementById('resume-ko') };
+    var buttons = { en: document.getElementById('btn-en'), ko: document.getElementById('btn-ko') };
+    var downloads = { en: document.getElementById('dl-en'), ko: document.getElementById('dl-ko') };
+    var titles = { en: 'Coleman Seung Pil — Resume', ko: '콜먼 성필 — 이력서' };
+
+    function show(lang, updateAddress) {
+      if (!sheets[lang]) lang = 'en';
+      Object.keys(sheets).forEach(function (key) {
+        var active = key === lang;
+        sheets[key].hidden = !active;
+        buttons[key].setAttribute('aria-pressed', active ? 'true' : 'false');
+        downloads[key].classList.toggle('primary', active);
+      });
+      document.documentElement.lang = lang;
+      document.title = titles[lang];
+      if (updateAddress && window.history && history.replaceState) {
+        history.replaceState(null, '', lang === 'en' ? location.pathname : location.pathname + '?lang=' + lang);
+      }
+    }
+
+    buttons.en.addEventListener('click', function () { show('en', true); });
+    buttons.ko.addEventListener('click', function () { show('ko', true); });
+
+    if (/[?&]nophoto/.test(location.search)) document.documentElement.classList.add('nophoto');
+
+    var asked = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+    show(asked || 'en', false);
+  })();
+</script>
+
+</body>
+</html>
