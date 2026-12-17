@@ -1,13 +1,22 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coleman Seung Pil | Portfolio · 콜먼 성필 포트폴리오</title>
-<meta name="description" content="Coleman Seung Pil: Unity, XR and AI integration developer in Daejeon, South Korea. Portfolio of professional and personal projects.">
+<meta name="description" content="Coleman Seung Pil: Software Engineer in South Korea. Portfolio of professional and personal projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap">
+<script>
+  // Picks the language before the page is drawn: "?lang=ko" in the address, then the visitor's last choice, then the browser language.
+  (function () {
+    var asked = (location.search.match(/[?&]lang=(en|ko)(?=&|$)/) || [])[1], saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    if (saved !== 'ko' && saved !== 'en') saved = null;
+    document.documentElement.lang = asked || saved || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');
+  })();
+</script>
 <style>
 /* Theme values. Change --ac to change the accent colour of the whole page. */
 :root { --ac:#4ade9c; --rpad:18px; --mono:'IBM Plex Mono','IBM Plex Sans KR',monospace; }
@@ -18,14 +27,20 @@ body { margin:0; background:#0e1216; }
 .page { background:#0e1216; min-height:100vh; color:#c8d2d9; font-family:'IBM Plex Sans KR',sans-serif; }
 .nav { position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; padding:16px 48px; border-bottom:1px solid #1d242b; background:rgba(14,18,22,0.92); backdrop-filter:blur(8px); }
 .nav-brand { text-decoration:none; font-family:var(--mono); font-size:13px; color:var(--ac); }
-.nav-links { display:flex; gap:26px; font-family:var(--mono); font-size:12px; }
+.nav-links { display:flex; gap:26px; margin-left:auto; font-family:var(--mono); font-size:12px; }
 .nav-link { text-decoration:none; color:#8b98a3; }
 .nav-link-accent { text-decoration:none; color:var(--ac); }
+.lang-switch { display:flex; align-items:center; gap:2px; margin-left:26px; font-family:var(--mono); font-size:12px; }
+.lang-switch button { font:inherit; color:#8b98a3; background:none; border:0; border-radius:3px; padding:4px 6px; cursor:pointer; }
+.lang-switch button:hover { color:#eef3f6; }
+.lang-switch button:focus-visible { outline:1px solid var(--ac); }
+.lang-switch button[aria-pressed="true"] { color:var(--ac); font-weight:600; }
+/* Every text is written twice, as <span lang="ko"> and <span lang="en">. Only the language set on <html> is shown. */
+html[lang="ko"] .page [lang="en"], html[lang="en"] .page [lang="ko"] { display:none; }
 .hero { padding:80px 48px 60px; max-width:1100px; margin:0 auto; }
 .hero-name { font-size:56px; font-weight:700; color:#eef3f6; line-height:1.15; letter-spacing:-1px; }
 .hero-name-en { font-weight:300; color:#66727e; font-size:38px; }
 .cursor { display:inline-block; width:20px; height:44px; background:var(--ac); margin-left:14px; vertical-align:-4px; animation:blink 1.1s step-end infinite; }
-.hero-tagline { margin-top:22px; max-width:680px; font-size:16px; line-height:1.75; color:#9aa7b2; }
 .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
 .btn-primary { text-decoration:none; font-family:var(--mono); font-size:13px; padding:11px 22px; background:var(--ac); color:#0e1216; font-weight:600; border-radius:4px; }
 .btn { text-decoration:none; font-family:var(--mono); font-size:13px; padding:11px 22px; border:1px solid #2a333c; color:#8b98a3; border-radius:4px; }
@@ -39,15 +54,13 @@ body { margin:0; background:#0e1216; }
 .ghost { color:#3a444e; }
 .dim { color:#5b6672; }
 .text { color:#c8d2d9; }
-.en-soft { color:#66727e; }
-.en { color:#5f6b77; }
 .about { display:flex; gap:48px; flex-wrap:wrap; }
 .about-text { flex:1; min-width:420px; font-size:15px; line-height:1.85; color:#9aa7b2; }
-.about-text-en { color:#66727e; margin-top:12px; font-size:14px; }
 .status { flex:none; width:250px; border:1px solid #1d242b; border-radius:6px; padding:18px 20px; align-self:flex-start; }
 .status-title { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--ac); margin-bottom:14px; }
 .status-rows { display:flex; flex-direction:column; gap:10px; font-family:var(--mono); font-size:12px; color:#9aa7b2; }
-.status-row { display:flex; justify-content:space-between; }
+.status-row { display:flex; justify-content:space-between; gap:16px; }
+.status-row > span:last-child { text-align:right; }
 .skill-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
 .skill-card { border:1px solid #1d242b; border-radius:6px; padding:22px 24px; }
 .group-green { font-family:var(--mono); font-size:12px; color:var(--ac); margin-bottom:14px; }
@@ -75,7 +88,6 @@ body { margin:0; background:#0e1216; }
 .mini-link { font-family:var(--mono); font-size:11px; color:var(--ac); text-decoration:none; display:inline-block; margin-top:8px; }
 .nda-note { font-family:var(--mono); font-size:11.5px; color:#3a444e; margin-top:28px; }
 .contact-title { font-size:34px; font-weight:700; color:#eef3f6; letter-spacing:-0.5px; }
-.contact-title-en { font-weight:300; color:#66727e; font-size:24px; }
 .contact-buttons { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
 .btn-primary-lg { text-decoration:none; font-family:var(--mono); font-size:13px; padding:12px 24px; background:var(--ac); color:#0e1216; font-weight:600; border-radius:4px; }
 .btn-lg { text-decoration:none; font-family:var(--mono); font-size:13px; padding:12px 24px; border:1px solid #2a333c; color:#8b98a3; border-radius:4px; }
@@ -86,7 +98,8 @@ body { margin:0; background:#0e1216; }
 /* Narrow screens (phones): one column and smaller side padding. */
 @media (max-width: 760px) {
   .nav { padding:14px 20px; flex-wrap:wrap; gap:10px; }
-  .nav-links { gap:14px; flex-wrap:wrap; }
+  .nav-links { gap:14px; flex-wrap:wrap; order:3; flex-basis:100%; margin-left:0; }
+  .lang-switch { margin-left:auto; }
   .hero { padding:48px 20px 40px; }
   .hero-name { font-size:38px; }
   .hero-name-en { font-size:24px; display:block; }
@@ -112,19 +125,21 @@ body { margin:0; background:#0e1216; }
       <a href="#skills" class="nav-link">./skills</a>
       <a href="#projects" class="nav-link">./projects</a>
       <a href="#personal" class="nav-link">./personal</a>
-      <a href="resume/index.html" class="nav-link">./resume</a>
+      <a href="resume/index.html" data-resume-link class="nav-link">./resume</a>
       <a href="#contact" class="nav-link-accent">./contact</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language · 언어">
+      <button type="button" id="btn-ko" aria-label="한국어">KO</button><span class="dim" aria-hidden="true">|</span><button type="button" id="btn-en" aria-label="English">EN</button>
     </div>
   </div>
 
   <!-- ===== HERO ===== -->
   <div id="top" class="hero">
-    <div class="cmd-20">// Unity · XR · AI Integration Developer | 대전 Daejeon, KR</div>
-    <div class="hero-name">콜먼 성필 <span class="hero-name-en">Coleman Seung Pil</span><span class="cursor"></span></div>
-    <div class="hero-tagline">Unity와 C#으로 XR·인터랙티브 콘텐츠를 만들고, AI·딥러닝 모델을 Unity 애플리케이션에 통합합니다.<br><span class="en-soft">I build XR and interactive content in Unity &amp; C#, and integrate AI / deep-learning models into Unity applications.</span></div>
+    <div class="cmd-20"><span lang="ko">// 소프트웨어 엔지니어 | 대한민국</span><span lang="en">// Software Engineer | South Korea</span></div>
+    <div class="hero-name">콜먼 성필 <span class="hero-name-en">COLEMAN SEUNG PIL</span><span class="cursor"></span></div>
     <div class="hero-buttons">
       <a href="#projects" class="btn-primary">cat projects.md →</a>
-      <a href="resume/index.html" class="btn">cat resume.md · 이력서</a>
+      <a href="resume/index.html" data-resume-link class="btn">cat resume.md<span lang="ko"> · 이력서</span></a>
       <a href="https://github.com/spil3141" target="_blank" class="btn">github.com/spil3141</a>
       <a href="https://spil3141.itch.io" target="_blank" class="btn">spil3141.itch.io</a>
     </div>
@@ -133,17 +148,17 @@ body { margin:0; background:#0e1216; }
   <!-- ===== ABOUT ===== -->
   <div id="about" class="section">
     <div class="wrap">
-      <div class="cmd-20"><span class="accent">$</span> cat about.md <span class="ghost"># 요약 · Summary</span></div>
+      <div class="cmd-20"><span class="accent">$</span> cat about.md <span class="ghost"># <span lang="ko">요약</span><span lang="en">Summary</span></span></div>
       <div class="about">
-        <div class="about-text">대한민국에서 활동하는 소프트웨어 개발자입니다. 게임, 시뮬레이션 등 인터랙티브 애플리케이션을 만드는 것을 좋아하며, 특히 AI에 관심이 많아 이를 활용해 인터랙티브 콘텐츠를 더욱 멋지게 만드는 데 열정을 가지고 있습니다.<div class="about-text-en">I'm a software developer based in South Korea who loves building interactive applications: games, simulations, and immersive experiences. I'm especially drawn to AI and finding ways to use it to make interactive content even more powerful and engaging.</div></div>
+        <div class="about-text"><span lang="ko">Unity와 C#으로 게임, 시뮬레이션, XR 콘텐츠를 개발합니다. LG전자, 지방자치단체, 대학 등을 위한 프로젝트 18건 이상에 참여했습니다.</span><span lang="en">I build games, simulations and XR content in Unity and C#. I've worked on 18+ projects for clients including LG Electronics, city governments and universities.</span></div>
         <div class="status">
           <div class="status-title">STATUS</div>
           <div class="status-rows">
-            <div class="status-row"><span class="dim">위치</span><span>대전 Daejeon</span></div>
-            <div class="status-row"><span class="dim">소속</span><span>K3i XR서비스개발팀</span></div>
-            <div class="status-row"><span class="dim">학위</span><span>컴퓨터융합전자공학과 석사</span></div>
-            <div class="status-row"><span class="dim">경력</span><span>2021 ~</span></div>
-            <div class="status-row"><span class="dim">프로젝트</span><span class="accent">18+</span></div>
+            <div class="status-row"><span class="dim"><span lang="ko">위치</span><span lang="en">Location</span></span><span><span lang="ko">대한민국</span><span lang="en">South Korea</span></span></div>
+            <div class="status-row"><span class="dim"><span lang="ko">소속</span><span lang="en">Company</span></span><span><span lang="ko">K3i XR서비스개발팀</span><span lang="en">K3I, XR Service Development Team</span></span></div>
+            <div class="status-row"><span class="dim"><span lang="ko">학위</span><span lang="en">Degree</span></span><span><span lang="ko">컴퓨터융합전자공학과 석사</span><span lang="en">M.S., Computer Convergence and Electronic Engineering</span></span></div>
+            <div class="status-row"><span class="dim"><span lang="ko">경력</span><span lang="en">Experience</span></span><span><span lang="ko">2021 ~</span><span lang="en">since 2021</span></span></div>
+            <div class="status-row"><span class="dim"><span lang="ko">프로젝트</span><span lang="en">Projects</span></span><span class="accent">18+</span></div>
           </div>
         </div>
       </div>
@@ -153,7 +168,7 @@ body { margin:0; background:#0e1216; }
   <!-- ===== SKILLS ===== -->
   <div id="skills" class="section">
     <div class="wrap">
-      <div class="cmd-24"><span class="accent">$</span> ls skills/ <span class="ghost"># 핵심 기술 · Core Skills</span></div>
+      <div class="cmd-24"><span class="accent">$</span> ls skills/ <span class="ghost"># <span lang="ko">핵심 기술</span><span lang="en">Core Skills</span></span></div>
       <div class="skill-grid">
         <div class="skill-card">
           <div class="group-green">languages:</div>
@@ -167,9 +182,9 @@ body { margin:0; background:#0e1216; }
           <div class="group-gold">unity:</div>
           <div class="chips">
             <span class="chip">Unity Engine</span>
-            <span class="chip">에디터 툴 개발</span>
-            <span class="chip">커스텀 패키지 개발</span>
-            <span class="chip">Scoped Registry 관리 및 배포</span>
+            <span class="chip"><span lang="ko">에디터 툴 개발</span><span lang="en">Editor tooling</span></span>
+            <span class="chip"><span lang="ko">커스텀 패키지 개발</span><span lang="en">Custom package development</span></span>
+            <span class="chip"><span lang="ko">Scoped Registry 관리 및 배포</span><span lang="en">Scoped registry management and deployment</span></span>
             <span class="chip">XR/VR</span>
           </div>
         </div>
@@ -195,7 +210,7 @@ body { margin:0; background:#0e1216; }
           <div class="group-gold">tools:</div>
           <div class="chips">
             <span class="chip">Git</span>
-            <span class="chip">GitLab (서버 구축 및 운영)</span>
+            <span class="chip"><span lang="ko">GitLab (서버 구축 및 운영)</span><span lang="en">GitLab (server setup and management)</span></span>
             <span class="chip">SVN</span>
             <span class="chip">Visual Studio</span>
             <span class="chip">Linux</span>
@@ -204,9 +219,9 @@ body { margin:0; background:#0e1216; }
         <div class="skill-card">
           <div class="group-blue">ai_and_machine_learning:</div>
           <div class="chips">
-            <span class="chip">AI 서비스 연동 (LLM, TTS, STT)</span>
+            <span class="chip"><span lang="ko">AI 서비스 연동 (LLM, TTS, STT)</span><span lang="en">AI services integration (LLM, TTS, STT)</span></span>
             <span class="chip">TensorFlow</span>
-            <span class="chip">CNN, LSTM (논문 2편)</span>
+            <span class="chip"><span lang="ko">CNN, LSTM (논문 2편)</span><span lang="en">CNN, LSTM (2 papers)</span></span>
           </div>
         </div>
       </div>
@@ -216,16 +231,16 @@ body { margin:0; background:#0e1216; }
   <!-- ===== PROJECTS ===== -->
   <div id="projects" class="section">
     <div class="wrap">
-      <div class="cmd-26"><span class="accent">$</span> git log --projects <span class="ghost"># 전문 프로젝트 · Professional Projects (18)</span></div>
+      <div class="cmd-26"><span class="accent">$</span> git log --projects <span class="ghost"># <span lang="ko">전문 프로젝트</span><span lang="en">Professional Projects</span> (18)</span></div>
 
       <div class="proj-list">
 
         <div class="proj">
           <div class="proj-date">2026.08–</div>
           <div class="proj-body">
-            <div class="proj-title">안동 어울림마당 전통놀이 체험 콘텐츠 <span class="proj-title-sub">Andong Eoullim Madang traditional-play installation</span></div>
-            <div class="proj-meta">안동 전통문화콘텐츠박물관 · Unity · C# · 프로젝션 · 레이저 스캐너</div>
-            <div class="proj-desc">전통놀이 2종(놋다리밟기, 차전놀이)을 벽면·바닥 프로젝션 게임으로 개발. 레이저 스캐너 2대 입력 연동과 운영자용 캘리브레이션 구현. <span class="en">Two traditional games projected on a wall and a floor, with input from two laser scanners and operator calibration.</span></div>
+            <div class="proj-title"><span lang="ko">안동 어울림마당 전통놀이 체험 콘텐츠</span><span lang="en">Andong Eoullim Madang traditional-play installation</span></div>
+            <div class="proj-meta"><span lang="ko">안동 전통문화콘텐츠박물관 · Unity · C# · 프로젝션 · 레이저 스캐너</span><span lang="en">Traditional Culture Contents Museum, Andong · Unity · C# · projection · laser scanners</span></div>
+            <div class="proj-desc"><span lang="ko">전통놀이 2종(놋다리밟기, 차전놀이)을 벽면·바닥 프로젝션 게임으로 개발. 레이저 스캐너 2대 입력 연동과 운영자용 캘리브레이션 구현.</span><span lang="en">Two traditional games projected on a wall and a floor, with input from two laser scanners and operator calibration.</span></div>
           </div>
           <div class="tag">exhibit</div>
         </div>
@@ -233,9 +248,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2026.08–10</div>
           <div class="proj-body">
-            <div class="proj-title">개인맞춤형 AI 문화 안내 에이전트 <span class="proj-title-sub">Personalized AI cultural-guide agent</span></div>
-            <div class="proj-meta">한국콘텐츠진흥원 연구과제 · 개념 검증(PoC) 기여도 50% 이상 · Unity · C# · AI 서비스 연동</div>
-            <div class="proj-desc">AI 서비스(LLM, TTS, STT)를 연동한 가상 안내자, 방문자 프로필, 3D 환경 8종을 갖춘 Windows 키오스크의 개념 검증(PoC) 버전 개발. <span class="en">Proof-of-concept Windows kiosk with a virtual guide built on AI services (LLM, TTS, STT), visitor profiles and eight explorable 3D environments.</span></div>
+            <div class="proj-title"><span lang="ko">개인맞춤형 AI 문화 안내 에이전트</span><span lang="en">Personalized AI cultural-guide agent</span></div>
+            <div class="proj-meta"><span lang="ko">한국콘텐츠진흥원 연구과제 · 개념 검증(PoC) 기여도 50% 이상 · Unity · C# · AI 서비스 연동</span><span lang="en">Korea Creative Content Agency research project · 50%+ of the proof of concept · Unity · C# · AI services integration</span></div>
+            <div class="proj-desc"><span lang="ko">AI 서비스(LLM, TTS, STT)를 연동한 가상 안내자, 방문자 프로필, 3D 환경 8종을 갖춘 Windows 키오스크의 개념 검증(PoC) 버전 개발.</span><span lang="en">Proof-of-concept Windows kiosk with a virtual guide built on AI services (LLM, TTS, STT), visitor profiles and eight explorable 3D environments.</span></div>
           </div>
           <div class="tag">AI</div>
         </div>
@@ -243,9 +258,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2026.07–</div>
           <div class="proj-body">
-            <div class="proj-title">전기기기 권선 형상 및 절연 기술 가상훈련 콘텐츠 <span class="proj-title-sub">Electrical winding and insulation virtual training</span></div>
-            <div class="proj-meta">한국기술교육대학교 KOREATECH · Unity · C# · Windows PC</div>
-            <div class="proj-desc">4개 차시 176단계의 한국어·영어 PC 가상훈련 개발: 도구 인터랙션, 단계별 카메라, 30문항 평가. <span class="en">Korean and English desktop training with 176 steps in four lessons: interactive tools, per-step cameras and a 30-question test.</span></div>
+            <div class="proj-title"><span lang="ko">전기기기 권선 형상 및 절연 기술 가상훈련 콘텐츠</span><span lang="en">Electrical winding and insulation virtual training</span></div>
+            <div class="proj-meta"><span lang="ko">한국기술교육대학교 · Unity · C# · Windows PC</span><span lang="en">KOREATECH · Unity · C# · Windows PC</span></div>
+            <div class="proj-desc"><span lang="ko">4개 차시 176단계의 한국어·영어 PC 가상훈련 개발: 도구 인터랙션, 단계별 카메라, 30문항 평가.</span><span lang="en">Korean and English desktop training with 176 steps in four lessons: interactive tools, per-step cameras and a 30-question test.</span></div>
           </div>
           <div class="tag">education</div>
         </div>
@@ -253,9 +268,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2026.06–09</div>
           <div class="proj-body">
-            <div class="proj-title">XR 리더십 롤플레이 교육 콘텐츠 <span class="proj-title-sub">XR leadership role-play training</span></div>
-            <div class="proj-meta">멀티캠퍼스 Multicampus · 개발자 4인 팀 · Unity · C# · XR</div>
-            <div class="proj-desc">XR 헤드셋용 Unity 클라이언트 개발. 로비 사전 로드 에셋 용량을 81% 감소. 아바타 시선 처리와 음성 메시지 처리 구현. <span class="en">Unity client for an XR headset. Cut the lobby's preloaded asset data by 81%; added avatar gaze and speech message handling.</span></div>
+            <div class="proj-title"><span lang="ko">XR 리더십 롤플레이 교육 콘텐츠</span><span lang="en">XR leadership role-play training</span></div>
+            <div class="proj-meta"><span lang="ko">멀티캠퍼스 · 개발자 4인 팀 · Unity · C# · XR</span><span lang="en">Multicampus · four-developer team · Unity · C# · XR</span></div>
+            <div class="proj-desc"><span lang="ko">XR 헤드셋용 Unity 클라이언트 개발. 로비 사전 로드 에셋 용량을 81% 감소. 아바타 시선 처리와 음성 메시지 처리 구현.</span><span lang="en">Unity client for an XR headset. Cut the lobby's preloaded asset data by 81%; added avatar gaze and speech message handling.</span></div>
           </div>
           <div class="tag">XR</div>
         </div>
@@ -263,9 +278,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2026.04–08</div>
           <div class="proj-body">
-            <div class="proj-title">포항환경학교 전시 콘텐츠 <span class="proj-title-sub">Pohang Environmental School exhibit</span></div>
-            <div class="proj-meta">포항시 Pohang City · Unity · C# · Azure Kinect · 인터랙티브 전시</div>
-            <div class="proj-desc">남극 미디어월·공원존 개발: Azure Kinect 신체 제스처 인터랙션, 페달 입력 코스 주행, 재사용 센싱 패키지. <span class="en">Antarctic media wall and park zone: Azure Kinect body gestures, pedal input, and a reusable sensing package.</span></div>
+            <div class="proj-title"><span lang="ko">포항환경학교 전시 콘텐츠</span><span lang="en">Pohang Environmental School exhibit</span></div>
+            <div class="proj-meta"><span lang="ko">포항시 · Unity · C# · Azure Kinect · 인터랙티브 전시</span><span lang="en">Pohang City · Unity · C# · Azure Kinect · interactive exhibit</span></div>
+            <div class="proj-desc"><span lang="ko">남극 미디어월·공원존 개발: Azure Kinect 신체 제스처 인터랙션, 페달 입력 코스 주행, 재사용 센싱 패키지.</span><span lang="en">Antarctic media wall and park zone: Azure Kinect body gestures, pedal input, and a reusable sensing package.</span></div>
           </div>
           <div class="tag">exhibit</div>
         </div>
@@ -273,9 +288,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2026.03–04</div>
           <div class="proj-body">
-            <div class="proj-title">킨더키노 Wonder Play 시리즈 3종 <span class="proj-title-sub">Kinderkino "Wonder Play" series</span></div>
-            <div class="proj-meta">킨더키노 Kinderkino · Unity · C#</div>
-            <div class="proj-desc">Wonder Play 3종 개발: Launcher, Dog Run, Dino Run. <span class="en">Three titles built end to end.</span></div>
+            <div class="proj-title"><span lang="ko">킨더키노 Wonder Play 시리즈 3종</span><span lang="en">Kinderkino "Wonder Play" series</span></div>
+            <div class="proj-meta"><span lang="ko">킨더키노 · Unity · C#</span><span lang="en">Kinderkino · Unity · C#</span></div>
+            <div class="proj-desc"><span lang="ko">Wonder Play 3종 개발: Launcher, Dog Run, Dino Run.</span><span lang="en">Three titles built end to end: Launcher, Dog Run, Dino Run.</span></div>
           </div>
           <div class="tag">games</div>
         </div>
@@ -283,9 +298,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2026.01–03</div>
           <div class="proj-body">
-            <div class="proj-title">바이오화학 제조기사 자격증 실습 XR 콘텐츠 <span class="proj-title-sub">Bio-chem certification XR</span></div>
-            <div class="proj-meta">꿈드림공작소 Kkumdream · Unity · C# · XR · PC / VR / Android / iOS</div>
-            <div class="proj-desc">자격증 실습 교육용 XR 콘텐츠: PC·HMD(VR)·모바일 멀티플랫폼 교육 앱. <span class="en">Multi-platform XR practical-training app (PC, HMD/VR, Android, iOS).</span></div>
+            <div class="proj-title"><span lang="ko">바이오화학 제조기사 자격증 실습 XR 콘텐츠</span><span lang="en">Bio-chem certification XR</span></div>
+            <div class="proj-meta"><span lang="ko">꿈드림공작소 · Unity · C# · XR · PC / VR / Android / iOS</span><span lang="en">Kkumdream Gongjakso · Unity · C# · XR · PC / VR / Android / iOS</span></div>
+            <div class="proj-desc"><span lang="ko">자격증 실습 교육용 XR 콘텐츠: PC·HMD(VR)·모바일 멀티플랫폼 교육 앱.</span><span lang="en">Multi-platform XR practical-training app (PC, HMD/VR, Android, iOS).</span></div>
           </div>
           <div class="tag">XR</div>
         </div>
@@ -293,9 +308,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2025.12–26.01</div>
           <div class="proj-body">
-            <div class="proj-title">요리조리 퀴즈체험 인터랙티브 콘텐츠 <span class="proj-title-sub">"Yori-Jori" quiz experience</span></div>
-            <div class="proj-meta">경상북도교육청 학교급식연구소 · Unity · C# · 응용 SW</div>
-            <div class="proj-desc">학교급식 「요리조리」 퀴즈체험 인터랙티브 콘텐츠 개발. <span class="en">Interactive quiz-experience content for the school-meals research institute.</span></div>
+            <div class="proj-title"><span lang="ko">요리조리 퀴즈체험 인터랙티브 콘텐츠</span><span lang="en">"Yori-Jori" quiz experience</span></div>
+            <div class="proj-meta"><span lang="ko">경상북도교육청 학교급식연구소 · Unity · C# · 응용 SW</span><span lang="en">Gyeongbuk Office of Education, School Meals Research Institute · Unity · C# · application software</span></div>
+            <div class="proj-desc"><span lang="ko">학교급식 「요리조리」 퀴즈체험 인터랙티브 콘텐츠 개발.</span><span lang="en">Interactive quiz-experience content for the school-meals research institute.</span></div>
           </div>
           <div class="tag">interactive</div>
         </div>
@@ -303,9 +318,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2025.08–12</div>
           <div class="proj-body">
-            <div class="proj-title">Galaxy XR용 XR 어학 학습 콘텐츠 <span class="proj-title-sub">XR language learning for Galaxy XR</span></div>
-            <div class="proj-meta">삼성 Samsung · 멀티캠퍼스 Multicampus · Unity · C# · XR · Galaxy XR</div>
-            <div class="proj-desc">삼성·멀티캠퍼스·케이쓰리아이 공동 프로젝트: 삼성 Galaxy XR 헤드셋 출시 전에 해당 기기용 XR 어학 학습 체험 프로그램을 개발. <span class="en">Joint project of Samsung, Multicampus and K3I: an XR language-learning experience built for the Samsung Galaxy XR headset before the device launched.</span></div>
+            <div class="proj-title"><span lang="ko">Galaxy XR용 XR 어학 학습 콘텐츠</span><span lang="en">XR language learning for Galaxy XR</span></div>
+            <div class="proj-meta"><span lang="ko">삼성 · 멀티캠퍼스 · Unity · C# · XR · Galaxy XR</span><span lang="en">Samsung · Multicampus · Unity · C# · XR · Galaxy XR</span></div>
+            <div class="proj-desc"><span lang="ko">삼성·멀티캠퍼스·케이쓰리아이 공동 프로젝트: 삼성 Galaxy XR 헤드셋 출시 전에 해당 기기용 XR 어학 학습 체험 프로그램을 개발.</span><span lang="en">Joint project of Samsung, Multicampus and K3I: an XR language-learning experience built for the Samsung Galaxy XR headset before the device launched.</span></div>
           </div>
           <div class="tag">XR</div>
         </div>
@@ -313,9 +328,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2025.04–05</div>
           <div class="proj-body">
-            <div class="proj-title">K3i Chatbot: 사내 마스코트형 AI 챗봇 <span class="proj-title-sub">Company Mascot AI Chatbot</span></div>
-            <div class="proj-meta">케이쓰리아이 (사내 Internal) · 협업 Co-dev 50% · Unity · C# · STT · 사용자 감지</div>
-            <div class="proj-desc">프로젝트 아키텍처 설계, 음성 인식(STT), 실시간 사용자 감지 등 핵심 기능 개발·개선, AI-in-Unity 업무. <span class="en">Architecture, STT and real-time user detection for the mascot chatbot: AI-in-Unity work.</span></div>
+            <div class="proj-title"><span lang="ko">K3i Chatbot: 사내 마스코트형 AI 챗봇</span><span lang="en">Company Mascot AI Chatbot</span></div>
+            <div class="proj-meta"><span lang="ko">케이쓰리아이 (사내) · 협업 50% · Unity · C# · STT · 사용자 감지</span><span lang="en">K3I (in-house) · co-developed, 50% · Unity · C# · STT · user detection</span></div>
+            <div class="proj-desc"><span lang="ko">프로젝트 아키텍처 설계, 음성 인식(STT), 실시간 사용자 감지 등 핵심 기능 개발·개선, AI-in-Unity 업무.</span><span lang="en">Architecture, STT and real-time user detection for the mascot chatbot: AI-in-Unity work.</span></div>
           </div>
           <div class="tag">ai</div>
         </div>
@@ -323,9 +338,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2025.02–04</div>
           <div class="proj-body">
-            <div class="proj-title">과학관 전시물 현대화 사업 <span class="proj-title-sub">Science-museum exhibit modernization</span></div>
-            <div class="proj-meta">경상남도교육청 과학교육원 · 단독 Solo 100% · Unity · C# · 인터랙티브 전시</div>
-            <div class="proj-desc">전시물용 인터랙티브 콘텐츠를 기획·구현·테스트까지 단독 납품. <span class="en">Interactive exhibit content delivered end to end solo.</span></div>
+            <div class="proj-title"><span lang="ko">과학관 전시물 현대화 사업</span><span lang="en">Science-museum exhibit modernization</span></div>
+            <div class="proj-meta"><span lang="ko">경상남도교육청 과학교육원 · 단독 100% · Unity · C# · 인터랙티브 전시</span><span lang="en">Gyeongnam Office of Education, Science Education Institute · solo, 100% · Unity · C# · interactive exhibit</span></div>
+            <div class="proj-desc"><span lang="ko">전시물용 인터랙티브 콘텐츠를 기획·구현·테스트까지 단독 납품.</span><span lang="en">Interactive exhibit content delivered end to end solo.</span></div>
           </div>
           <div class="tag-solo">solo</div>
         </div>
@@ -333,9 +348,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2024.10–25.01</div>
           <div class="proj-body">
-            <div class="proj-title">이차전지 VR 교육·홍보 콘텐츠 <span class="proj-title-sub">Secondary-battery VR education</span></div>
-            <div class="proj-meta">충북대학교 산학협력단 · 단독 Solo 100% · Unity · C# · VR</div>
-            <div class="proj-desc">이차전지 VR 교육·홍보 콘텐츠를 단독 개발, 기능 구현 및 테스팅. <span class="en">Full solo delivery of VR education/promotional content.</span></div>
+            <div class="proj-title"><span lang="ko">이차전지 VR 교육·홍보 콘텐츠</span><span lang="en">Secondary-battery VR education</span></div>
+            <div class="proj-meta"><span lang="ko">충북대학교 산학협력단 · 단독 100% · Unity · C# · VR</span><span lang="en">Chungbuk National University, Industry-Academic Cooperation Foundation · solo, 100% · Unity · C# · VR</span></div>
+            <div class="proj-desc"><span lang="ko">이차전지 VR 교육·홍보 콘텐츠를 단독 개발, 기능 구현 및 테스팅.</span><span lang="en">Full solo delivery of VR education/promotional content.</span></div>
           </div>
           <div class="tag-solo">solo</div>
         </div>
@@ -343,9 +358,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2024.08–10</div>
           <div class="proj-body">
-            <div class="proj-title">K3i Tools: 대화 시스템 <span class="proj-title-sub">Dialogue System · Unity Editor tool</span></div>
-            <div class="proj-meta">케이쓰리아이 (사내 Internal) · 단독 Solo 100% · Unity Editor · C# · 툴/자동화</div>
-            <div class="proj-desc">XR/VR 프로젝트용 Unity 에디터 대화 시스템 및 자동화 툴 단독 개발. 재사용 가능한 사내 자산. <span class="en">Solo-built dialogue-system and automation tooling; a reusable internal asset.</span></div>
+            <div class="proj-title"><span lang="ko">K3i Tools: 대화 시스템</span><span lang="en">Dialogue System · Unity Editor tool</span></div>
+            <div class="proj-meta"><span lang="ko">케이쓰리아이 (사내) · 단독 100% · Unity Editor · C# · 툴/자동화</span><span lang="en">K3I (in-house) · solo, 100% · Unity Editor · C# · tools and automation</span></div>
+            <div class="proj-desc"><span lang="ko">XR/VR 프로젝트용 Unity 에디터 대화 시스템 및 자동화 툴 단독 개발. 재사용 가능한 사내 자산.</span><span lang="en">Solo-built dialogue-system and automation tooling; a reusable internal asset.</span></div>
           </div>
           <div class="tag">tooling</div>
         </div>
@@ -353,9 +368,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2024.05–08</div>
           <div class="proj-body">
-            <div class="proj-title">아양뷰 New K2 홍보관 조성사업 <span class="proj-title-sub">Daegu Ayang New-K2 promotion hall</span></div>
-            <div class="proj-meta">대구광역시 중구청 · 협업 Co-dev 50% · 시스템 SW</div>
-            <div class="proj-desc">홍보관 전시 시스템 구현·연동 및 기술 진행. <span class="en">System SW development and technical execution for the promotion-hall exhibit system.</span></div>
+            <div class="proj-title"><span lang="ko">아양뷰 New K2 홍보관 조성사업</span><span lang="en">Daegu Ayang New-K2 promotion hall</span></div>
+            <div class="proj-meta"><span lang="ko">대구광역시 중구청 · 협업 50% · 시스템 SW</span><span lang="en">Daegu Jung-gu Office · co-developed, 50% · system software</span></div>
+            <div class="proj-desc"><span lang="ko">홍보관 전시 시스템 구현·연동 및 기술 진행.</span><span lang="en">System SW development and technical execution for the promotion-hall exhibit system.</span></div>
           </div>
           <div class="tag">system</div>
         </div>
@@ -363,9 +378,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2023.12–24.03</div>
           <div class="proj-body">
-            <div class="proj-title">레이저과정 교육 콘텐츠 <span class="proj-title-sub">KOREATECH laser-course content</span></div>
-            <div class="proj-meta">한국기술교육대학교 KOREATECH · Unity · C#</div>
-            <div class="proj-desc">레이저 과정 교육 콘텐츠 개발. <span class="en">Laser-course training content.</span></div>
+            <div class="proj-title"><span lang="ko">레이저과정 교육 콘텐츠</span><span lang="en">KOREATECH laser-course content</span></div>
+            <div class="proj-meta"><span lang="ko">한국기술교육대학교 · Unity · C#</span><span lang="en">KOREATECH · Unity · C#</span></div>
+            <div class="proj-desc"><span lang="ko">레이저 과정 교육 콘텐츠 개발.</span><span lang="en">Laser-course training content.</span></div>
           </div>
           <div class="tag">education</div>
         </div>
@@ -373,9 +388,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2023.09–12</div>
           <div class="proj-body">
-            <div class="proj-title">메타 퀘스트 프로 디지털 트윈 <span class="proj-title-sub">Meta Quest Pro digital twin</span></div>
-            <div class="proj-meta">LG전자 LG Electronics · XR / 메타버스 · Meta Quest Pro</div>
-            <div class="proj-desc">메타 퀘스트 프로 기반 XR/메타버스 신기술 융합 디지털 트윈 콘텐츠 개발. <span class="en">XR/metaverse digital-twin content on Meta Quest Pro.</span></div>
+            <div class="proj-title"><span lang="ko">메타 퀘스트 프로 디지털 트윈</span><span lang="en">Meta Quest Pro digital twin</span></div>
+            <div class="proj-meta"><span lang="ko">LG전자 · XR / 메타버스 · Meta Quest Pro</span><span lang="en">LG Electronics · XR / metaverse · Meta Quest Pro</span></div>
+            <div class="proj-desc"><span lang="ko">메타 퀘스트 프로 기반 XR/메타버스 신기술 융합 디지털 트윈 콘텐츠 개발.</span><span lang="en">XR/metaverse digital-twin content on Meta Quest Pro.</span></div>
           </div>
           <div class="tag">XR</div>
         </div>
@@ -383,9 +398,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj">
           <div class="proj-date">2023.07–12</div>
           <div class="proj-body">
-            <div class="proj-title">3차원 공간정보활용시스템 재구축 <span class="proj-title-sub">Suwon 3D spatial-information system</span></div>
-            <div class="proj-meta">경기도 수원시 Suwon City · 3차원 공간정보 · 응용 SW</div>
-            <div class="proj-desc">3차원 공간정보활용시스템 재구축. <span class="en">Rebuild of a 3D spatial-information utilization system.</span></div>
+            <div class="proj-title"><span lang="ko">3차원 공간정보활용시스템 재구축</span><span lang="en">Suwon 3D spatial-information system</span></div>
+            <div class="proj-meta"><span lang="ko">경기도 수원시 · 3차원 공간정보 · 응용 SW</span><span lang="en">Suwon City · 3D spatial information · application software</span></div>
+            <div class="proj-desc"><span lang="ko">3차원 공간정보활용시스템 재구축.</span><span lang="en">Rebuild of a 3D spatial-information utilization system.</span></div>
           </div>
           <div class="tag">3D / GIS</div>
         </div>
@@ -393,9 +408,9 @@ body { margin:0; background:#0e1216; }
         <div class="proj-last">
           <div class="proj-date">2021.06–23.05</div>
           <div class="proj-body">
-            <div class="proj-title">Golf Putting Simulation (Exputt2) <span class="proj-title-sub">골프 퍼팅 시뮬레이터</span></div>
-            <div class="proj-meta">인반트 INVANT IT개발팀 · Unity · C# · Android / iOS</div>
-            <div class="proj-desc">골프 퍼팅 시뮬레이터의 포팅, 툴 개발, UI 기능 스크립팅. Google Play 정식 출시. <span class="en">Porting, tools and UI scripting; published on Google Play.</span></div>
+            <div class="proj-title"><span lang="ko">골프 퍼팅 시뮬레이터 (Exputt2)</span><span lang="en">Golf Putting Simulation (Exputt2)</span></div>
+            <div class="proj-meta"><span lang="ko">인반트 IT개발팀 · Unity · C# · Android / iOS</span><span lang="en">INVANT, IT Development Team · Unity · C# · Android / iOS</span></div>
+            <div class="proj-desc"><span lang="ko">골프 퍼팅 시뮬레이터의 포팅, 툴 개발, UI 기능 스크립팅. Google Play 정식 출시.</span><span lang="en">Porting, tools and UI scripting; published on Google Play.</span></div>
           </div>
           <div class="tag-released">released</div>
         </div>
@@ -407,64 +422,93 @@ body { margin:0; background:#0e1216; }
   <!-- ===== PERSONAL ===== -->
   <div id="personal" class="section">
     <div class="wrap">
-      <div class="cmd-26"><span class="accent">$</span> ls personal/ <span class="ghost"># 개인 프로젝트 · 데모 · Personal Projects &amp; Demos</span></div>
+      <div class="cmd-26"><span class="accent">$</span> ls personal/ <span class="ghost"># <span lang="ko">개인 프로젝트 · 데모</span><span lang="en">Personal Projects &amp; Demos</span></span></div>
 
       <div class="group-green">game_engine/</div>
       <div class="mini mini-wide">
-        <div class="mini-title">Onyx Engine: C++ 커스텀 게임 엔진 <span class="proj-title-sub">custom game engine in C++ · 2020 ~ 현재 present</span></div>
-        <div class="mini-desc">책과 영상 강의로 엔진 구조를 공부하며 OpenGL 렌더링, 엔티티 컴포넌트 시스템(ECS) 기반 씬, 3D 모델 임포트를 구현. 에디터는 Unity 에디터를 참고한 ImGui 도킹 에디터. Mono 기반 C# 스크립팅은 구현 진행 중.<br>Built while studying engine structure from books and video lectures: OpenGL rendering, an entity-component system for scenes, and 3D model import. The dockable ImGui editor is modeled on the Unity editor. A C# scripting layer on Mono is in progress.</div>
+        <div class="mini-title">Onyx Engine: <span lang="ko">C++ 커스텀 게임 엔진</span><span lang="en">custom game engine in C++</span> <span class="proj-title-sub"><span lang="ko">2020 ~ 현재</span><span lang="en">2020 – present</span></span></div>
+        <div class="mini-desc"><span lang="ko">책과 영상 강의로 엔진 구조를 공부하며 OpenGL 렌더링, 엔티티 컴포넌트 시스템(ECS) 기반 씬, 3D 모델 임포트를 구현. 에디터는 Unity 에디터를 참고한 ImGui 도킹 에디터. Mono 기반 C# 스크립팅은 구현 진행 중.</span><span lang="en">Built while studying engine structure from books and video lectures: OpenGL rendering, an entity-component system for scenes, and 3D model import. The dockable ImGui editor is modeled on the Unity editor. A C# scripting layer on Mono is in progress.</span></div>
       </div>
 
       <div class="group-gold">ai_and_computer_vision/</div>
       <div class="mini-grid-3">
-        <div class="mini"><div class="mini-title">웹캠·마이크 입력 AI 챗봇</div><div class="mini-desc">AI chatbot: 음성+영상 입력 파이프라인 · voice + vision pipeline</div></div>
-        <div class="mini"><div class="mini-title">얼굴·음성 프로필 생성 시스템</div><div class="mini-desc">Face &amp; voice enrollment profiles</div></div>
-        <div class="mini"><div class="mini-title">딥러닝 사용자 식별</div><div class="mini-desc">User identification (DL): 센서 입력 기반 인식·식별</div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">웹캠·마이크 입력 AI 챗봇</span><span lang="en">AI chatbot with webcam and microphone input</span></div><div class="mini-desc"><span lang="ko">음성+영상 입력 파이프라인</span><span lang="en">Voice and vision input pipeline</span></div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">얼굴·음성 프로필 생성 시스템</span><span lang="en">Face and voice profile system</span></div><div class="mini-desc"><span lang="ko">사용자 식별용 얼굴·음성 등록</span><span lang="en">Face and voice enrollment for user identification</span></div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">딥러닝 사용자 식별</span><span lang="en">Deep-learning user identification</span></div><div class="mini-desc"><span lang="ko">센서 입력 기반 인식·식별</span><span lang="en">Recognition and identification from sensor input</span></div></div>
         <div class="mini"><div class="mini-title">Face Pixelizer</div><div class="mini-desc">Python · C/C++ · TensorFlow · OpenGL</div><a href="https://github.com/spil3141/Face-Pixelizer" target="_blank" class="mini-link">github ↗</a></div>
       </div>
 
       <div class="group-blue">unity_apps_and_tools/</div>
       <div class="mini-grid-3">
-        <div class="mini"><div class="mini-title">한국어 단어 플래시카드 앱</div><div class="mini-desc">Korean flashcard app: Unity UI Toolkit</div></div>
-        <div class="mini"><div class="mini-title">터치 모니터 드래그 앱</div><div class="mini-desc">Touch-monitor drag: 설치형 터치 인터랙션</div></div>
-        <div class="mini"><div class="mini-title">3D 전자저울 디스플레이</div><div class="mini-desc">3D scale display: 3D 시각화 앱</div></div>
-        <div class="mini"><div class="mini-title">클릭 이동 데모</div><div class="mini-desc">Click-to-move: 이동·내비게이션 데모</div></div>
-        <div class="mini"><div class="mini-title">고생물학자 도구 받기 게임</div><div class="mini-desc">Tool-catching game: 소형 게임</div></div>
-        <div class="mini"><div class="mini-title">멀티 디스플레이·설치형 앱</div><div class="mini-desc">Multi-display installs: 멀티 모니터 설치 작품</div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">한국어 단어 플래시카드 앱</span><span lang="en">Korean vocabulary flashcard app</span></div><div class="mini-desc">Unity UI Toolkit</div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">터치 모니터 드래그 앱</span><span lang="en">Touch-monitor drag app</span></div><div class="mini-desc"><span lang="ko">설치형 터치 인터랙션</span><span lang="en">Touch interaction for installations</span></div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">3D 전자저울 디스플레이</span><span lang="en">3D electronic-scale display</span></div><div class="mini-desc"><span lang="ko">3D 시각화 앱</span><span lang="en">3D visualization app</span></div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">클릭 이동 데모</span><span lang="en">Click-to-move demo</span></div><div class="mini-desc"><span lang="ko">이동·내비게이션 데모</span><span lang="en">Movement and navigation demo</span></div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">고생물학자 도구 받기 게임</span><span lang="en">Paleontologist tool-catching game</span></div><div class="mini-desc"><span lang="ko">소형 게임</span><span lang="en">Small game</span></div></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">멀티 디스플레이·설치형 앱</span><span lang="en">Multi-display installation apps</span></div><div class="mini-desc"><span lang="ko">멀티 모니터 설치 작품</span><span lang="en">Multi-monitor installations</span></div></div>
       </div>
 
       <div class="group-green">games_and_demos/</div>
       <div class="mini-grid-4">
-        <div class="mini"><div class="mini-title">After Life</div><div class="mini-desc">게임잼 · Unity, C#</div><a href="https://spil3141.itch.io/game-jam-1" target="_blank" class="mini-link">itch.io ↗</a></div>
-        <div class="mini"><div class="mini-title">Rewind Runner</div><div class="mini-desc">게임잼 · Unity, C#</div><a href="https://spil3141.itch.io" target="_blank" class="mini-link">itch.io ↗</a></div>
-        <div class="mini"><div class="mini-title">Tic-Tac-Toe 온라인 멀티플레이</div><div class="mini-desc">커스텀 엔진 · C/C++, OpenGL</div><a href="https://github.com/spil3141/Tic_Tac_Toe" target="_blank" class="mini-link">github ↗</a></div>
-        <div class="mini"><div class="mini-title">Flappy Bird Clone</div><div class="mini-desc">커스텀 엔진 · C/C++, OpenGL, ImGui</div><a href="https://github.com/spil3141/FlappyBird_Clone" target="_blank" class="mini-link">github ↗</a></div>
-        <div class="mini"><div class="mini-title">Solar System Simulation 2D</div><div class="mini-desc">중력 시뮬레이션 · C/C++, SFML</div><a href="https://github.com/spil3141/Solar-System-Simulation-2D" target="_blank" class="mini-link">github ↗</a></div>
-        <div class="mini"><div class="mini-title">Luck Duel 2.0</div><div class="mini-desc">카드 게임 · C#, Unity</div></div>
-        <div class="mini"><div class="mini-title">Snake (console)</div><div class="mini-desc">콘솔 게임 · C</div><a href="https://github.com/spil3141/Snake" target="_blank" class="mini-link">github ↗</a></div>
-        <div class="mini"><div class="mini-title">Hanoi Tower (console)</div><div class="mini-desc">콘솔 구현 · C</div><a href="https://github.com/spil3141/Hanoi_Tower" target="_blank" class="mini-link">github ↗</a></div>
+        <div class="mini"><div class="mini-title">After Life</div><div class="mini-desc"><span lang="ko">게임잼</span><span lang="en">Game jam</span> · Unity, C#</div><a href="https://spil3141.itch.io/game-jam-1" target="_blank" class="mini-link">itch.io ↗</a></div>
+        <div class="mini"><div class="mini-title">Rewind Runner</div><div class="mini-desc"><span lang="ko">게임잼</span><span lang="en">Game jam</span> · Unity, C#</div><a href="https://spil3141.itch.io" target="_blank" class="mini-link">itch.io ↗</a></div>
+        <div class="mini"><div class="mini-title"><span lang="ko">Tic-Tac-Toe 온라인 멀티플레이</span><span lang="en">Online multiplayer Tic-Tac-Toe</span></div><div class="mini-desc"><span lang="ko">커스텀 엔진</span><span lang="en">Custom engine</span> · C/C++, OpenGL</div><a href="https://github.com/spil3141/Tic_Tac_Toe" target="_blank" class="mini-link">github ↗</a></div>
+        <div class="mini"><div class="mini-title">Flappy Bird Clone</div><div class="mini-desc"><span lang="ko">커스텀 엔진</span><span lang="en">Custom engine</span> · C/C++, OpenGL, ImGui</div><a href="https://github.com/spil3141/FlappyBird_Clone" target="_blank" class="mini-link">github ↗</a></div>
+        <div class="mini"><div class="mini-title">Solar System Simulation 2D</div><div class="mini-desc"><span lang="ko">중력 시뮬레이션</span><span lang="en">Gravity simulation</span> · C/C++, SFML</div><a href="https://github.com/spil3141/Solar-System-Simulation-2D" target="_blank" class="mini-link">github ↗</a></div>
+        <div class="mini"><div class="mini-title">Luck Duel 2.0</div><div class="mini-desc"><span lang="ko">카드 게임</span><span lang="en">Card game</span> · C#, Unity</div></div>
+        <div class="mini"><div class="mini-title">Snake (console)</div><div class="mini-desc"><span lang="ko">콘솔 게임</span><span lang="en">Console game</span> · C</div><a href="https://github.com/spil3141/Snake" target="_blank" class="mini-link">github ↗</a></div>
+        <div class="mini"><div class="mini-title">Hanoi Tower (console)</div><div class="mini-desc"><span lang="ko">콘솔 구현</span><span lang="en">Console implementation</span> · C</div><a href="https://github.com/spil3141/Hanoi_Tower" target="_blank" class="mini-link">github ↗</a></div>
       </div>
 
-      <div class="nda-note">// 일부 프로젝트는 비밀유지계약(NDA)에 따라 제외되었습니다 · Some projects are omitted under NDA.</div>
+      <div class="nda-note">// <span lang="ko">일부 프로젝트는 비밀유지계약(NDA)에 따라 제외되었습니다.</span><span lang="en">Some projects are omitted under NDA.</span></div>
     </div>
   </div>
 
   <!-- ===== CONTACT ===== -->
   <div id="contact" class="section">
     <div class="wrap-contact">
-      <div class="cmd-24"><span class="accent">$</span> ./contact --send <span class="ghost"># 연락 · Contact</span></div>
-      <div class="contact-title">함께 일해요. <span class="contact-title-en">Let's build something.</span></div>
+      <div class="cmd-24"><span class="accent">$</span> ./contact --send <span class="ghost"># <span lang="ko">연락</span><span lang="en">Contact</span></span></div>
+      <div class="contact-title"><span lang="ko">함께 일해요.</span><span lang="en">Let's build something.</span></div>
       <div class="contact-buttons">
         <a href="mailto:spil3141@naver.com" class="btn-primary-lg">spil3141@naver.com</a>
-        <div class="btn-lg-static">010-6826-3161</div>
+        <div class="btn-lg-static"><span lang="ko">010-6826-3161</span><span lang="en">+82 10-6826-3161</span></div>
         <a href="https://github.com/spil3141" target="_blank" class="btn-lg">github ↗</a>
         <a href="https://spil3141.itch.io" target="_blank" class="btn-lg">itch.io ↗</a>
       </div>
-      <div class="footer">© 2026 콜먼 성필 Coleman Seung Pil | 대전, 대한민국 Daejeon, Korea</div>
+      <div class="footer">© 2026 콜먼 성필 Coleman Seung Pil | <span lang="ko">대한민국</span><span lang="en">South Korea</span></div>
     </div>
   </div>
 
 </div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var buttons = { ko: document.getElementById('btn-ko'), en: document.getElementById('btn-en') };
+    var titles = { ko: '콜먼 성필 | 포트폴리오', en: 'Coleman Seung Pil | Portfolio' };
+
+    function show(lang) {
+      root.lang = lang;
+      document.title = titles[lang];
+      Object.keys(buttons).forEach(function (key) { buttons[key].setAttribute('aria-pressed', key === lang ? 'true' : 'false'); });
+      // The resume page opens in the same language.
+      document.querySelectorAll('[data-resume-link]').forEach(function (link) {
+        link.href = 'resume/index.html' + (lang === 'ko' ? '?lang=ko' : '');
+      });
+    }
+
+    function choose(lang) {
+      show(lang);
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      // Drop "?lang=" from the address, so a reload keeps the new choice.
+      if (/[?&]lang=/.test(location.search)) history.replaceState(null, '', location.pathname + location.hash);
+    }
+
+    buttons.ko.addEventListener('click', function () { choose('ko'); });
+    buttons.en.addEventListener('click', function () { choose('en'); });
+    show(root.lang === 'ko' ? 'ko' : 'en');
+  })();
+</script>
 
 </body>
 </html>
